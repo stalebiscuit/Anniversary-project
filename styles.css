@@ -1,0 +1,341 @@
+:root {
+  --bg: #fff7fb;
+  --pink-soft: #ffdceb;
+  --pink-mid: #ff99bf;
+  --red: #e5385d;
+  --red-dark: #bd2545;
+  --text: #5c1e35;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #fff7fb 0%, #ffe9f2 100%);
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.top-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.top-header h1 {
+  font-family: "Press Start 2P", system-ui;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--red-dark);
+}
+
+.card {
+  background: var(--white);
+  border: 3px solid var(--pink-mid);
+  border-radius: 14px;
+  box-shadow: 0 8px 0 #ffc7dd;
+  padding: 1rem;
+}
+
+/* Home: letter + photo side by side (stacks on small screens). */
+.home-intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(10.5rem, 38%);
+  grid-template-rows: auto auto;
+  gap: 1rem 1.35rem;
+  align-items: start;
+}
+
+.home-intro__text {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.home-intro__text h2 {
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+  line-height: 1.35;
+}
+
+.home-intro__text p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.home-intro__figure {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  align-self: stretch;
+  min-height: 12rem;
+  border: 3px solid var(--pink-mid);
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff5f9 0%, #ffe8f1 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 153, 191, 0.35);
+}
+
+.home-intro__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.home-intro__actions {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.btn {
+  border: 2px solid var(--red-dark);
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.game-layout {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.game-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid rgba(255, 153, 191, 0.45);
+}
+
+.game-panel-heading {
+  flex: 1 1 min(100%, 22rem);
+  min-width: 0;
+}
+
+.game-panel-title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 800;
+  color: var(--pink-mid);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.game-panel-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text);
+  max-width: 36rem;
+}
+
+.game-panel-actions {
+  flex: 0 0 auto;
+  margin-top: 0;
+  align-self: center;
+}
+
+.game-instructions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.game-mood {
+  min-height: 2.6rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #a01845;
+  line-height: 1.45;
+  transition: opacity 0.4s ease;
+}
+
+.game-mood:empty {
+  min-height: 0;
+}
+
+#gameCanvas {
+  border: 3px solid var(--red-dark);
+  border-radius: 10px;
+  background: #ffe4f0;
+  width: 100%;
+  height: auto;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(76, 20, 45, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(560px, 100%);
+  background: #fff;
+  border: 3px solid var(--pink-mid);
+  border-radius: 12px;
+  padding: 1rem;
+  position: relative;
+}
+
+.memory-whisper {
+  margin: 0 2rem 0.75rem 0;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #c43b63;
+  line-height: 1.4;
+}
+
+.memory-whisper:empty {
+  display: none;
+}
+
+.modal-card h3 {
+  margin-top: 0;
+}
+
+/* Fixed viewport for every memory photo so the card stays the same size on screen. */
+.memory-image-frame {
+  width: min(100%, var(--media-frame-width, 100%));
+  aspect-ratio: var(--media-aspect, 16 / 9);
+  height: auto;
+  max-height: clamp(14rem, 56vh, 24rem);
+  margin: 0.35rem 0 0.65rem;
+  border-radius: 0;
+  border: 2px solid var(--pink-mid);
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff5f9 0%, #ffe8f1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+/* Hide decoded pixels until the new src/metadata is ready (avoids flashing the previous heart). */
+.memory-image-frame--loading img:not([hidden]),
+.memory-image-frame--loading video:not([hidden]) {
+  opacity: 0;
+}
+
+.memory-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+  opacity: 1;
+  transition: opacity 0.12s ease;
+}
+
+.memory-image-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background: #fff;
+  border-radius: 0;
+  opacity: 1;
+  transition: opacity 0.12s ease;
+}
+
+.memory-image-frame img[hidden],
+.memory-image-frame video[hidden] {
+  display: none !important;
+}
+
+.close-btn {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  border: 2px solid var(--red-dark);
+  background: #fff;
+  color: var(--red-dark);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .top-header h1 {
+    font-size: 0.84rem;
+  }
+
+  .home-intro {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+
+  .home-intro__text {
+    grid-row: auto;
+  }
+
+  .home-intro__actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .home-intro__figure {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 14rem;
+    max-height: 55vw;
+  }
+
+  .home-intro__photo {
+    min-height: 14rem;
+    max-height: 55vw;
+    object-position: center 22%;
+  }
+}

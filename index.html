@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jewels Journey</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=jewels-20260514" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="top-header">
+        <h1>Our 3 Year Memory Lane</h1>
+        <p>
+          From Carlingford to North Rocks, we have never been far apart
+        </p>
+      </header>
+
+      <section id="homeView" class="view active">
+        <div class="card home-intro-card">
+          <div class="home-intro">
+            <div class="home-intro__text">
+              <h2>Happy 3 Year Anniversary my beautiful Jewel 💎</h2>
+              <p>
+                Three years, countless memories.<br />
+                Yet it still feels like I’m discovering new reasons to love you. <br />
+                It has been real, filled with fun and full of meaning.<br />
+                I made this as something we could use together,<br />
+                A little sumn sumn from everything we’ve shared.<br />
+                I hope this shows a little bit of how much you mean to me ♥
+              </p>
+            </div>
+            <figure class="home-intro__figure" aria-label="Photo of us">
+              <img
+                class="home-intro__photo"
+                src="./images/frontcover.jpg"
+                width="1600"
+                height="1200"
+                alt="Us together at the gym"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <div class="home-intro__actions button-row">
+              <button id="openGameBtn" type="button" class="btn primary">See Our Journey</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameView" class="view">
+        <div class="game-layout card">
+          <header class="game-panel-header">
+            <div class="game-panel-heading">
+              <h2 class="game-panel-title">Our journey together</h2>
+              <p class="game-panel-desc">
+                Come revisit each chapter of our story
+              </p>
+            </div>
+            <div class="game-panel-actions button-row">
+              <button id="gameBackBtn" type="button" class="btn ghost">Back</button>
+              <button
+                id="gameResetBtn"
+                type="button"
+                class="btn ghost"
+                title="Clear progress and collect every heart again"
+              >
+                Run it back
+              </button>
+            </div>
+          </header>
+
+          <div class="game-instructions">
+            <p><strong>Movement:</strong> Arrow keys or WASD</p>
+            <p><strong>Hearts:</strong> Each heart represents a memory we've shared</p>
+            <p id="gameProgress">Hearts found: 0 / 7</p>
+          </div>
+          <p id="gameMood" class="game-mood" aria-live="polite"></p>
+          <canvas id="gameCanvas" width="760" height="320"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <aside id="memoryModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-card">
+        <button id="closeModalBtn" class="close-btn" aria-label="Close">x</button>
+        <p id="memoryWhisper" class="memory-whisper"></p>
+        <h3 id="memoryTitle"></h3>
+        <p id="memoryDate"></p>
+        <p id="memoryLocation"></p>
+        <div class="memory-image-frame">
+          <img id="memoryImage" alt="" />
+          <video id="memoryVideo" controls playsinline preload="metadata" hidden></video>
+        </div>
+        <p id="memoryNote"></p>
+      </div>
+    </aside>
+
+    <!-- Bump ?v= when script changes so Chrome stops using a stale cached copy. -->
+    <script src="./script.js?v=jewels-20260517"></script>
+  </body>
+</html>
