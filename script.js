@@ -98,12 +98,11 @@ const memories = [
     id: "golden",
     title: "One More Surprise",
     date: "Tomorrow morning",
-    location: "For us",
+    location: "Wherever you are",
     whisper: "One last heart, just for you.",
-    note: "Replace this with your new video path tomorrow morning.",
+    note: "Your first moment of today, spending the day with me!",
     image:
-      "./images/final-message.MOV",
-    fullscreen: true
+      "./images/me.jpg"
   }
 ];
 
