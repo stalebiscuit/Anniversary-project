@@ -100,6 +100,79 @@ body {
   margin: 0;
 }
 
+.home-axolotl-showcase {
+  margin-top: 1rem;
+  min-height: 15rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  align-items: end;
+  justify-items: center;
+  overflow: hidden;
+}
+
+.home-axolotl-showcase__sprite {
+  width: clamp(10rem, 30vw, 18rem);
+  max-height: 15rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+  position: relative;
+  z-index: 2;
+}
+
+.home-axolotl-showcase__sprite--bouquet {
+  width: clamp(8.8rem, 26vw, 15.5rem);
+  max-height: 13.4rem;
+}
+
+.home-axolotl-showcase__decor {
+  position: absolute;
+  z-index: 1;
+  width: clamp(3rem, 8vw, 5.2rem);
+  max-height: 5.2rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.home-axolotl-showcase__decor--whale {
+  left: 4%;
+  top: 8%;
+  width: clamp(3.4rem, 9vw, 5.8rem);
+}
+
+.home-axolotl-showcase__decor--grey-jelly {
+  left: 24%;
+  top: 7%;
+}
+
+.home-axolotl-showcase__decor--polar {
+  left: 44%;
+  top: 4%;
+  width: clamp(3.3rem, 8.5vw, 5.6rem);
+}
+
+.home-axolotl-showcase__decor--red-jelly {
+  right: 24%;
+  top: 7%;
+}
+
+.home-axolotl-showcase__decor--blue-jelly {
+  right: 4%;
+  top: 8%;
+}
+
+.home-axolotl-showcase__decor--black-jelly {
+  left: 19%;
+  bottom: 7%;
+}
+
+.home-axolotl-showcase__decor--white-jelly {
+  right: 19%;
+  bottom: 7%;
+}
+
 .view {
   display: none;
 }
@@ -123,6 +196,74 @@ body {
 
 .btn.ghost {
   background: transparent;
+}
+
+.btn.card-tone {
+  background: var(--white);
+  color: var(--text);
+  border-color: var(--pink-mid);
+  box-shadow: 0 3px 0 #ffd6e8;
+}
+
+.creami-journal-layout {
+  min-height: 31rem;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.creami-card-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.creami-card {
+  border: 2px solid #ffc2da;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fff7fb 0%, #ffeaf4 100%);
+  padding: 0.4rem;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.creami-card__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 2px dashed #f6a2c5;
+  border-radius: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffe8f2,
+    #ffe8f2 8px,
+    #fff2f8 8px,
+    #fff2f8 16px
+  );
+}
+
+.creami-card__thumb--photo {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border-style: solid;
+}
+
+.creami-card__thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.creami-card p {
+  margin: 0;
+  font-size: 0.68rem;
+  text-align: center;
+  color: #a33f67;
 }
 
 .button-row {
@@ -223,6 +364,21 @@ body {
   border-radius: 12px;
   padding: 1rem;
   position: relative;
+}
+
+.modal-card--fullscreen {
+  width: min(96vw, 1200px);
+  height: min(94vh, 860px);
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr auto;
+  padding: 0.9rem;
+}
+
+.modal-card--fullscreen .memory-image-frame {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
 }
 
 .memory-whisper {
@@ -337,5 +493,10 @@ body {
     min-height: 14rem;
     max-height: 55vw;
     object-position: center 22%;
+  }
+
+  .creami-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
   }
 }

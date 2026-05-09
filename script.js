@@ -1,10 +1,8 @@
 /* If DevTools → Sources → script.js line 1 is NOT this comment, you’re viewing a cached or wrong file. */
 console.info("[Jewels Journey] script loaded: jewels-20260509");
-//Add pixel versions of bean and the whole gang, of polar bear and a video file at the end after all hearts have been found
-//which unlocks a new golden heart and contains my video in it
-//Add a section for our creamis that we can update over time
-//Add a section for gallery which is photos of us that we can update over time too
-//Finalise it all and put on github pages
+//Add a golden heart at the end with a cute video of our day tomorrow?
+//If turned into a game, add a gamified aspect where on the map thieves try to take your hearts and you have to protect them
+//and earn points to unlock new cosmetic upgrades and skins for the maps and hearts and effects? 
 const memories = [
   {
     id: "m0",
@@ -12,7 +10,7 @@ const memories = [
     date: "Oct 14 2022",
     location: "Suzuki Swift, Carlingford",
     whisper: "From coworkers to lovers?",
-    note: "My nervous ahh took a while to get to this point but here we are, 3 years later",
+    note: "My nervous ahh took a while to get to this point but here we are, 3 years later wow we look so different",
     image:
       "./images/month0.jpeg"
   },
@@ -32,7 +30,7 @@ const memories = [
     date: "Nov 10 2023",
     location: "North Curl Curl, Sydney",
     whisper: "Beach and mexican what could be better?",
-    note: "Delicious breakfast in ryde at once upon a time, and finishing it off with mexican at the beach wow",
+    note: "Delicious breakfast in ryde at once upon a time, and finishing it off with mexican at the beach wow, you look like a model",
     image:
         "./images/6months.jpeg"
   },
@@ -42,7 +40,7 @@ const memories = [
     date: "Feb 10 2024",
     location: "Exile Bay (cool ahh name)",
     whisper: "A bit of this bit of that ahh",
-    note: "Joe Gatto the night before, home cooked fried rice then guac by the water and taco street mmmm ",
+    note: "Joe Gatto the night before, home cooked fried rice then guac by the water and taco street mmmm, damn you look cute",
     image:
       "./images/9months.jpeg"
   },
@@ -52,7 +50,7 @@ const memories = [
     date: "Feb 14 2024",
     location: "18 Elm Place",
     whisper: "Humble little home event",
-    note: "Lego flowers and the most annoyingly small lego bricks ive seen but at least kuromi was very cute",
+    note: "Lego flowers and the most annoyingly small lego bricks ive seen but at least kuromi was very cute, and you were adorable",
     image:
       "./images/vday1.jpg"
   },
@@ -62,7 +60,7 @@ const memories = [
     date: "May 10 2024",
     location: "Darling Harbour",
     whisper: "Our first year together!",
-    note: "My first proper time trying to do cute flowers, first time spending over $100 on a 2 person dinner",
+    note: "My first proper time trying to do cute flowers, first time spending over $100 on a 2 person dinner, such a cheeky monkey",
     image:
       "./images/1year.jpeg"
   },
@@ -72,7 +70,7 @@ const memories = [
     date: "Feb 14 2025",
     location: "18 Elm Place",
     whisper: "Humble little home event",
-    note: "The adoption of lola, letting our anger our at the rage room, skewers, photo booth and arcade",
+    note: "The adoption of lola, letting our anger our at the rage room, skewers, photo booth and arcade, hair was fire",
     image:
       "./images/vday2.jpg"
   },
@@ -82,7 +80,7 @@ const memories = [
     date: "May 10 2025",
     location: "All around the city",
     whisper: "Jam packed day of adventure",
-    note: "Love heart pizza at home, da aquarium before a lovely italian dinner, yoghurberry, arcade and photo booth",
+    note: "Love heart pizza at home, da aquarium before a lovely italian dinner, yoghurberry, arcade and photo booth, damn you look beautiful",
     image:
       "./images/2year.jpeg"
   },
@@ -94,17 +92,35 @@ const memories = [
     whisper: "To be continued...",
     note: "To be continued...",
     image:
-      "./images/question.jpeg"
+      "./images/question.JPEG"
+  },
+  {
+    id: "golden",
+    title: "One More Surprise",
+    date: "Tomorrow morning",
+    location: "For us",
+    whisper: "One last heart, just for you.",
+    note: "Replace this with your new video path tomorrow morning.",
+    image:
+      "./images/final-message.MOV",
+    fullscreen: true
   }
 ];
 
 const dom = {
   homeView: null,
   gameView: null,
+  galleryView: null,
+  creamiView: null,
   openGameBtn: null,
+  openGalleryBtn: null,
+  openCreamiBtn: null,
   gameBackBtn: null,
+  galleryBackBtn: null,
+  creamiBackBtn: null,
   gameResetBtn: null,
   modal: null,
+  modalCard: null,
   closeModalBtn: null,
   memoryWhisper: null,
   memoryTitle: null,
@@ -129,13 +145,22 @@ let modalFocusBeforeOpen = null;
 let memoryModalLoadToken = 0;
 let stars = [];
 const particles = [];
+const blossoms = [];
 const companion = { x: 24, y: 200, w: 26, h: 18 };
 let companionFacing = 1;
 let cameraX = 0;
 
 const HEART_SPACING = 180;
 const WORLD_PADDING = 220;
+const BLOSSOM_COUNT = 16;
 const laneDecorations = [];
+let tacoDecoration = null;
+let bearDecoration = null;
+let carDecoration = null;
+let axolotlDecoration = null;
+let cookieDecoration = null;
+let tacosDecoration = null;
+let earlyDecoration = null;
 const JELLY_IMAGE_PATHS = [
   "./images/ChatGPT Image May 9, 2026, 05_17_40 PM (1) Background Removed.png",
   "./images/ChatGPT Image May 9, 2026, 05_17_40 PM (2) Background Removed.png",
@@ -148,9 +173,66 @@ const jellyImages = JELLY_IMAGE_PATHS.map((src) => {
   img.src = src;
   return img;
 });
+const tacoImage = new Image();
+tacoImage.src = "./images/Taco.png";
+const bearImage = new Image();
+bearImage.src = "./images/Polar Bear.png";
+const carImage = new Image();
+carImage.src = "./images/Car.png";
+const axolotlImage = new Image();
+axolotlImage.src = "./images/axolotl Background Removed.png";
+const cookieImage = new Image();
+cookieImage.src = "./images/cookies.png";
+const tacosImage = new Image();
+tacosImage.src = "./images/tacos.png";
+const earlyImage = new Image();
+earlyImage.src = "./images/target.png";
+const blossomImage = new Image();
+blossomImage.src = "./images/Cheery Blossom.png";
+const cherryTreeImage = new Image();
+cherryTreeImage.src = "./images/Tree.png";
+
+function makeBlossom(width, height, fromTop = false) {
+  return {
+    x: Math.random() * width,
+    y: fromTop ? -Math.random() * height * 0.35 : Math.random() * height,
+    size: 18 + Math.random() * 10,
+    vx: -0.16 + Math.random() * 0.32,
+    vy: 0.22 + Math.random() * 0.32,
+    rot: Math.random() * Math.PI * 2,
+    rotSpeed: -0.01 + Math.random() * 0.02
+  };
+}
+
+function initBlossoms(width, height) {
+  blossoms.length = 0;
+  for (let i = 0; i < BLOSSOM_COUNT; i++) {
+    blossoms.push(makeBlossom(width, height));
+  }
+}
+
+function updateBlossoms(width, height) {
+  if (!width || !height) return;
+  for (let i = 0; i < blossoms.length; i++) {
+    const b = blossoms[i];
+    b.x += b.vx + Math.sin((performance.now() + i * 120) * 0.0018) * 0.12;
+    b.y += b.vy;
+    b.rot += b.rotSpeed;
+    const outsideBottom = b.y - b.size > height;
+    const outsideSide = b.x < -b.size * 1.8 || b.x > width + b.size * 1.8;
+    if (outsideBottom || outsideSide) blossoms[i] = makeBlossom(width, height, true);
+  }
+}
 
 function rebuildLaneDecorations() {
   laneDecorations.length = 0;
+  tacoDecoration = null;
+  bearDecoration = null;
+  carDecoration = null;
+  axolotlDecoration = null;
+  cookieDecoration = null;
+  tacosDecoration = null;
+  earlyDecoration = null;
   const start = checkpoints.find((cp) => cp.id === "vday2");
   const end = checkpoints.find((cp) => cp.id === "y2");
   if (!start || !end) return;
@@ -175,17 +257,161 @@ function rebuildLaneDecorations() {
       img
     });
   });
+
+  const tacoStart = checkpoints.find((cp) => cp.id === "y1");
+  const tacoEnd = checkpoints.find((cp) => cp.id === "vday2");
+  if (!tacoStart || !tacoEnd) return;
+  const dxY = tacoEnd.x - tacoStart.x;
+  const dyY = tacoEnd.y - tacoStart.y;
+  const segAngle = Math.atan2(dyY, dxY);
+  const nxY = -Math.sin(segAngle);
+  const nyY = Math.cos(segAngle);
+  const t = 0.5;
+  const midpointX = tacoStart.x + dxY * t;
+  const midpointY = tacoStart.y + dyY * t;
+  tacoDecoration = {
+    x: midpointX + nxY * -22,
+    y: midpointY + nyY * -22,
+    size: 58,
+    rotation: segAngle,
+    img: tacoImage
+  };
+
+  const bearStart = checkpoints.find((cp) => cp.id === "y2");
+  const bearEnd = checkpoints.find((cp) => cp.id === "y3");
+  if (!bearStart || !bearEnd) return;
+  const dxB = bearEnd.x - bearStart.x;
+  const dyB = bearEnd.y - bearStart.y;
+  const bearAngle = Math.atan2(dyB, dxB);
+  const nxB = -Math.sin(bearAngle);
+  const nyB = Math.cos(bearAngle);
+  const bearT = 0.5;
+  const bearX = bearStart.x + dxB * bearT;
+  const bearY = bearStart.y + dyB * bearT;
+  bearDecoration = {
+    x: bearX + nxB * -20,
+    y: bearY + nyB * -20,
+    size: 56,
+    rotation: bearAngle,
+    img: bearImage
+  };
+
+  const carStart = checkpoints.find((cp) => cp.id === "vday");
+  const carEnd = checkpoints.find((cp) => cp.id === "y1");
+  if (!carStart || !carEnd) return;
+  const dxC = carEnd.x - carStart.x;
+  const dyC = carEnd.y - carStart.y;
+  const carAngle = Math.atan2(dyC, dxC);
+  const nxC = -Math.sin(carAngle);
+  const nyC = Math.cos(carAngle);
+  const carT = 0.5;
+  const carX = carStart.x + dxC * carT;
+  const carY = carStart.y + dyC * carT;
+  carDecoration = {
+    x: carX + nxC * -18,
+    y: carY + nyC * -18,
+    size: 92,
+    rotation: carAngle,
+    img: carImage
+  };
+
+  const axolotlStart = checkpoints.find((cp) => cp.id === "m9");
+  const axolotlEnd = checkpoints.find((cp) => cp.id === "vday");
+  if (!axolotlStart || !axolotlEnd) return;
+  const dxA = axolotlEnd.x - axolotlStart.x;
+  const dyA = axolotlEnd.y - axolotlStart.y;
+  const axolotlAngle = Math.atan2(dyA, dxA);
+  const nxA = -Math.sin(axolotlAngle);
+  const nyA = Math.cos(axolotlAngle);
+  const axolotlT = 0.5;
+  const axolotlX = axolotlStart.x + dxA * axolotlT;
+  const axolotlY = axolotlStart.y + dyA * axolotlT;
+  axolotlDecoration = {
+    x: axolotlX + nxA * -18,
+    y: axolotlY + nyA * -18,
+    size: 72,
+    rotation: axolotlAngle,
+    img: axolotlImage
+  };
+
+  const cookieStart = checkpoints.find((cp) => cp.id === "m6");
+  const cookieEnd = checkpoints.find((cp) => cp.id === "m9");
+  if (!cookieStart || !cookieEnd) return;
+  const dxK = cookieEnd.x - cookieStart.x;
+  const dyK = cookieEnd.y - cookieStart.y;
+  const cookieAngle = Math.atan2(dyK, dxK);
+  const nxK = -Math.sin(cookieAngle);
+  const nyK = Math.cos(cookieAngle);
+  const cookieT = 0.5;
+  const cookieX = cookieStart.x + dxK * cookieT;
+  const cookieY = cookieStart.y + dyK * cookieT;
+  cookieDecoration = {
+    x: cookieX + nxK * -18,
+    y: cookieY + nyK * -18,
+    size: 72,
+    rotation: cookieAngle,
+    img: cookieImage
+  };
+
+  const tacosStart = checkpoints.find((cp) => cp.id === "m3");
+  const tacosEnd = checkpoints.find((cp) => cp.id === "m6");
+  if (!tacosStart || !tacosEnd) return;
+  const dxT = tacosEnd.x - tacosStart.x;
+  const dyT = tacosEnd.y - tacosStart.y;
+  const tacosAngle = Math.atan2(dyT, dxT);
+  const nxT = -Math.sin(tacosAngle);
+  const nyT = Math.cos(tacosAngle);
+  const tacosT = 0.5;
+  const tacosX = tacosStart.x + dxT * tacosT;
+  const tacosY = tacosStart.y + dyT * tacosT;
+  tacosDecoration = {
+    x: tacosX + nxT * -18,
+    y: tacosY + nyT * -18,
+    size: 74,
+    rotation: tacosAngle,
+    img: tacosImage
+  };
+
+  const earlyStart = checkpoints.find((cp) => cp.id === "m0");
+  const earlyEnd = checkpoints.find((cp) => cp.id === "m3");
+  if (!earlyStart || !earlyEnd) return;
+  const dxE = earlyEnd.x - earlyStart.x;
+  const dyE = earlyEnd.y - earlyStart.y;
+  const earlyAngle = Math.atan2(dyE, dxE);
+  const nxE = -Math.sin(earlyAngle);
+  const nyE = Math.cos(earlyAngle);
+  const earlyT = 0.5;
+  const earlyX = earlyStart.x + dxE * earlyT;
+  const earlyY = earlyStart.y + dyE * earlyT;
+  earlyDecoration = {
+    x: earlyX + nxE * -18,
+    y: earlyY + nyE * -18,
+    size: 70,
+    rotation: earlyAngle,
+    img: earlyImage
+  };
 }
 
 function setMediaFrameSizing(ratio) {
   if (!dom.memoryFrame) return;
   const safeRatio = Number.isFinite(ratio) && ratio > 0 ? ratio : 16 / 9;
+  if (dom.modalCard?.classList.contains("modal-card--fullscreen")) {
+    dom.memoryFrame.style.setProperty("--media-aspect", String(safeRatio));
+    dom.memoryFrame.style.setProperty("--media-frame-width", "100%");
+    return;
+  }
   let widthPercent = 100;
   if (safeRatio < 0.9) widthPercent = 52;
   else if (safeRatio < 1.2) widthPercent = 70;
   else if (safeRatio < 1.6) widthPercent = 86;
   dom.memoryFrame.style.setProperty("--media-aspect", String(safeRatio));
   dom.memoryFrame.style.setProperty("--media-frame-width", `${widthPercent}%`);
+}
+
+function setModalPresentation(memory) {
+  if (!dom.modalCard) return;
+  const fullscreen = Boolean(memory?.fullscreen);
+  dom.modalCard.classList.toggle("modal-card--fullscreen", fullscreen);
 }
 
 function ensureAudio() {
@@ -252,10 +478,18 @@ function setGameMood(text, hideAfterMs = 6000) {
 
 function showView(name) {
   const next =
-    name === "game" ? dom.gameView : name === "home" ? dom.homeView : null;
+    name === "game"
+      ? dom.gameView
+      : name === "home"
+        ? dom.homeView
+        : name === "gallery"
+          ? dom.galleryView
+          : name === "creami"
+            ? dom.creamiView
+          : null;
   if (!next) return;
 
-  [dom.homeView, dom.gameView].forEach((el) => {
+  [dom.homeView, dom.gameView, dom.galleryView, dom.creamiView].forEach((el) => {
     if (el) el.classList.remove("active");
   });
   next.classList.add("active");
@@ -264,6 +498,7 @@ function showView(name) {
 function openMemory(memory) {
   if (!dom.modal || !dom.memoryTitle) return;
   const loadToken = ++memoryModalLoadToken;
+  setModalPresentation(memory);
   modalFocusBeforeOpen = document.activeElement;
   if (dom.memoryWhisper) dom.memoryWhisper.textContent = memory.whisper || "";
   dom.memoryTitle.textContent = memory.title;
@@ -367,6 +602,7 @@ function openMemory(memory) {
 function closeMemory() {
   if (!dom.modal) return;
   memoryModalLoadToken += 1;
+  setModalPresentation(null);
   dom.memoryFrame?.classList.remove("memory-image-frame--loading");
   if (dom.memoryVideo) dom.memoryVideo.pause();
   if (dom.modal.contains(document.activeElement)) {
@@ -552,6 +788,7 @@ function updatePlayer() {
     }
   });
 
+  updateBlossoms(dom.canvas.width, dom.canvas.height);
   updateParticles();
 }
 
@@ -565,6 +802,57 @@ function drawStars(t) {
     const parallaxX = ((s.x - cameraX * 0.2) % width + width) % width;
     dom.ctx.fillRect(parallaxX, s.y, s.r, s.r);
   });
+  dom.ctx.restore();
+}
+
+function drawBlossoms() {
+  if (!dom.ctx || !dom.canvas || !blossomImage.complete || !blossomImage.naturalWidth) {
+    return;
+  }
+  dom.ctx.save();
+  dom.ctx.imageSmoothingEnabled = true;
+  blossoms.forEach((b) => {
+    dom.ctx.save();
+    dom.ctx.translate(b.x, b.y);
+    dom.ctx.rotate(b.rot);
+    dom.ctx.globalAlpha = 0.78;
+    dom.ctx.drawImage(blossomImage, -b.size / 2, -b.size / 2, b.size, b.size);
+    dom.ctx.restore();
+  });
+  dom.ctx.restore();
+}
+
+function drawCherryTrees() {
+  if (!dom.ctx || !dom.canvas || !cherryTreeImage.complete || !cherryTreeImage.naturalWidth) {
+    return;
+  }
+  const { width } = dom.canvas;
+  const spacing = 250;
+  const startX = 90;
+  const topY = 42;
+  const bottomY = 286;
+
+  dom.ctx.save();
+  dom.ctx.imageSmoothingEnabled = true;
+  for (let x = startX; x < width + spacing; x += spacing) {
+    const topSize = 56 + ((x / spacing) % 2 === 0 ? 4 : 0);
+    const bottomSize = 54 + ((x / spacing) % 2 === 0 ? 0 : 4);
+
+    dom.ctx.drawImage(
+      cherryTreeImage,
+      x - topSize / 2,
+      topY - topSize / 2,
+      topSize,
+      topSize
+    );
+    dom.ctx.drawImage(
+      cherryTreeImage,
+      x + spacing * 0.5 - bottomSize / 2,
+      bottomY - bottomSize / 2,
+      bottomSize,
+      bottomSize
+    );
+  }
   dom.ctx.restore();
 }
 
@@ -623,6 +911,22 @@ function drawPixelHeart(cx, cy, size, color) {
   });
 }
 
+function drawHeartSparkles(cx, cy, t) {
+  if (!dom.ctx) return;
+  const sparkleCount = 7;
+  for (let i = 0; i < sparkleCount; i++) {
+    const a = (Math.PI * 2 * i) / sparkleCount + t * 0.0018;
+    const radius = 30 + Math.sin(t * 0.003 + i) * 4;
+    const sx = cx + Math.cos(a) * radius;
+    const sy = cy + Math.sin(a) * radius;
+    const pulse = 1 + Math.sin(t * 0.008 + i) * 0.35;
+    const half = 2.2 * pulse;
+    dom.ctx.fillStyle = "rgba(255, 234, 165, 0.95)";
+    dom.ctx.fillRect(sx - half, sy - 1, half * 2, 2);
+    dom.ctx.fillRect(sx - 1, sy - half, 2, half * 2);
+  }
+}
+
 function drawCompanionAxolotl() {
   if (!dom.ctx) return;
   const px = companion.x;
@@ -675,7 +979,7 @@ function drawCompanionAxolotl() {
 }
 
 function drawLaneDecorations() {
-  if (!dom.ctx || !laneDecorations.length) return;
+  if (!dom.ctx) return;
   dom.ctx.save();
   dom.ctx.imageSmoothingEnabled = true;
   laneDecorations.forEach((deco) => {
@@ -692,6 +996,122 @@ function drawLaneDecorations() {
     );
     dom.ctx.restore();
   });
+  dom.ctx.restore();
+
+  if (!tacoDecoration || !tacoDecoration.img.complete || !tacoDecoration.img.naturalWidth) {
+    return;
+  }
+  dom.ctx.save();
+  dom.ctx.imageSmoothingEnabled = true;
+  dom.ctx.translate(tacoDecoration.x, tacoDecoration.y);
+  dom.ctx.rotate(tacoDecoration.rotation || 0);
+  dom.ctx.drawImage(
+    tacoDecoration.img,
+    -tacoDecoration.size / 2,
+    -tacoDecoration.size / 2,
+    tacoDecoration.size,
+    tacoDecoration.size
+  );
+  dom.ctx.restore();
+
+  if (!bearDecoration || !bearDecoration.img.complete || !bearDecoration.img.naturalWidth) {
+    return;
+  }
+  dom.ctx.save();
+  dom.ctx.imageSmoothingEnabled = true;
+  dom.ctx.translate(bearDecoration.x, bearDecoration.y);
+  dom.ctx.rotate(bearDecoration.rotation || 0);
+  dom.ctx.drawImage(
+    bearDecoration.img,
+    -bearDecoration.size / 2,
+    -bearDecoration.size / 2,
+    bearDecoration.size,
+    bearDecoration.size
+  );
+  dom.ctx.restore();
+
+  if (!carDecoration || !carDecoration.img.complete || !carDecoration.img.naturalWidth) {
+    return;
+  }
+  dom.ctx.save();
+  dom.ctx.imageSmoothingEnabled = true;
+  dom.ctx.translate(carDecoration.x, carDecoration.y);
+  dom.ctx.rotate(carDecoration.rotation || 0);
+  dom.ctx.drawImage(
+    carDecoration.img,
+    -carDecoration.size / 2,
+    -carDecoration.size / 2,
+    carDecoration.size,
+    carDecoration.size
+  );
+  dom.ctx.restore();
+
+  if (
+    !axolotlDecoration ||
+    !axolotlDecoration.img.complete ||
+    !axolotlDecoration.img.naturalWidth
+  ) {
+    return;
+  }
+  dom.ctx.save();
+  dom.ctx.imageSmoothingEnabled = true;
+  dom.ctx.translate(axolotlDecoration.x, axolotlDecoration.y);
+  dom.ctx.rotate(axolotlDecoration.rotation || 0);
+  dom.ctx.drawImage(
+    axolotlDecoration.img,
+    -axolotlDecoration.size / 2,
+    -axolotlDecoration.size / 2,
+    axolotlDecoration.size,
+    axolotlDecoration.size
+  );
+  dom.ctx.restore();
+
+  if (!cookieDecoration || !cookieDecoration.img.complete || !cookieDecoration.img.naturalWidth) {
+    return;
+  }
+  dom.ctx.save();
+  dom.ctx.imageSmoothingEnabled = true;
+  dom.ctx.translate(cookieDecoration.x, cookieDecoration.y);
+  dom.ctx.rotate(cookieDecoration.rotation || 0);
+  dom.ctx.drawImage(
+    cookieDecoration.img,
+    -cookieDecoration.size / 2,
+    -cookieDecoration.size / 2,
+    cookieDecoration.size,
+    cookieDecoration.size
+  );
+  dom.ctx.restore();
+
+  if (!tacosDecoration || !tacosDecoration.img.complete || !tacosDecoration.img.naturalWidth) {
+    return;
+  }
+  dom.ctx.save();
+  dom.ctx.imageSmoothingEnabled = true;
+  dom.ctx.translate(tacosDecoration.x, tacosDecoration.y);
+  dom.ctx.rotate(tacosDecoration.rotation || 0);
+  dom.ctx.drawImage(
+    tacosDecoration.img,
+    -tacosDecoration.size / 2,
+    -tacosDecoration.size / 2,
+    tacosDecoration.size,
+    tacosDecoration.size
+  );
+  dom.ctx.restore();
+
+  if (!earlyDecoration || !earlyDecoration.img.complete || !earlyDecoration.img.naturalWidth) {
+    return;
+  }
+  dom.ctx.save();
+  dom.ctx.imageSmoothingEnabled = true;
+  dom.ctx.translate(earlyDecoration.x, earlyDecoration.y);
+  dom.ctx.rotate(earlyDecoration.rotation || 0);
+  dom.ctx.drawImage(
+    earlyDecoration.img,
+    -earlyDecoration.size / 2,
+    -earlyDecoration.size / 2,
+    earlyDecoration.size,
+    earlyDecoration.size
+  );
   dom.ctx.restore();
 }
 
@@ -711,6 +1131,8 @@ function drawGame() {
   dom.ctx.fillRect(0, 0, width, height);
 
   drawStars(t);
+  drawBlossoms();
+  drawCherryTrees();
 
   dom.ctx.save();
   dom.ctx.translate(-cameraX, 0);
@@ -727,7 +1149,8 @@ function drawGame() {
     const pulse = done
       ? 1 + Math.sin(t * 0.004) * 0.04
       : 1 + Math.sin(t * 0.008) * 0.12;
-    const color = done ? "#ff4f7a" : "#c14e72";
+    const isGolden = cp.id === "golden";
+    const color = isGolden ? (done ? "#ffd13f" : "#d9a915") : done ? "#ff4f7a" : "#c14e72";
     dom.ctx.save();
     dom.ctx.translate(cp.x, cp.y);
     dom.ctx.scale(pulse, pulse);
@@ -735,7 +1158,9 @@ function drawGame() {
     drawPixelHeart(cp.x, cp.y, 36, color);
     dom.ctx.restore();
 
-    if (!done) {
+    if (isGolden) {
+      drawHeartSparkles(cp.x, cp.y, t);
+    } else if (!done) {
       dom.ctx.strokeStyle = "rgba(255, 224, 130, 0.55)";
       dom.ctx.lineWidth = 2;
       dom.ctx.beginPath();
@@ -792,10 +1217,17 @@ function initStars(w, h) {
 function init() {
   dom.homeView = document.getElementById("homeView");
   dom.gameView = document.getElementById("gameView");
+  dom.galleryView = document.getElementById("galleryView");
+  dom.creamiView = document.getElementById("creamiView");
   dom.openGameBtn = document.getElementById("openGameBtn");
+  dom.openGalleryBtn = document.getElementById("openGalleryBtn");
+  dom.openCreamiBtn = document.getElementById("openCreamiBtn");
   dom.gameBackBtn = document.getElementById("gameBackBtn");
+  dom.galleryBackBtn = document.getElementById("galleryBackBtn");
+  dom.creamiBackBtn = document.getElementById("creamiBackBtn");
   dom.gameResetBtn = document.getElementById("gameResetBtn");
   dom.modal = document.getElementById("memoryModal");
+  dom.modalCard = document.querySelector(".modal-card");
   dom.closeModalBtn = document.getElementById("closeModalBtn");
   dom.memoryWhisper = document.getElementById("memoryWhisper");
   dom.memoryTitle = document.getElementById("memoryTitle");
@@ -812,10 +1244,17 @@ function init() {
   const required = [
     ["homeView", dom.homeView],
     ["gameView", dom.gameView],
+    ["galleryView", dom.galleryView],
+    ["creamiView", dom.creamiView],
     ["openGameBtn", dom.openGameBtn],
+    ["openGalleryBtn", dom.openGalleryBtn],
+    ["openCreamiBtn", dom.openCreamiBtn],
     ["gameBackBtn", dom.gameBackBtn],
+    ["galleryBackBtn", dom.galleryBackBtn],
+    ["creamiBackBtn", dom.creamiBackBtn],
     ["gameResetBtn", dom.gameResetBtn],
     ["memoryModal", dom.modal],
+    ["modalCard", dom.modalCard],
     ["closeModalBtn", dom.closeModalBtn],
     ["memoryTitle", dom.memoryTitle],
     ["memoryDate", dom.memoryDate],
@@ -846,6 +1285,7 @@ function init() {
   }
 
   initStars(dom.canvas.width, dom.canvas.height);
+  initBlossoms(dom.canvas.width, dom.canvas.height);
   rebuildLaneDecorations();
   companion.x = player.x - 28;
   companion.y = player.y + 6;
@@ -855,7 +1295,11 @@ function init() {
     ensureAudio();
     showView("game");
   });
+  bindOptional(dom.openGalleryBtn, "click", () => showView("gallery"));
+  bindOptional(dom.openCreamiBtn, "click", () => showView("creami"));
   bindOptional(dom.gameBackBtn, "click", () => showView("home"));
+  bindOptional(dom.galleryBackBtn, "click", () => showView("home"));
+  bindOptional(dom.creamiBackBtn, "click", () => showView("home"));
   bindOptional(dom.gameResetBtn, "click", () => {
     ensureAudio();
     resetLoveGame();
